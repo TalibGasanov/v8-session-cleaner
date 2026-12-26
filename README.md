@@ -72,7 +72,7 @@ V8SessionCleaner — утилита для просмотра и заверше�
 
 Если вы используете платформу 1С 8.3, замените ссылку на COM-библиотеку `V85` на соответствующую библиотеку 1С 8.3 и измените `using V85;` на `using V83;` в `MainForm.cs`.
 
-Для открытия и сборки проекта установщика `V8SessionCleanerSetup/V8SessionCleanerSetup.vdproj` требуется расширение **Microsoft Visual Studio Installer Projects** для вашей версии Visual Studio. Установите его через **Extensions → Manage Extensions**, перезапустите Visual Studio и добавьте проект установщика в решение через **Add → Existing Project**. В проекте установщика указаны устаревшие пути к файлам; перед сборкой проверьте и обновите их.
+Для открытия и сборки проекта установщика `V8SessionCleanerSetup/V8SessionCleanerSetup.vdproj` требуется расширение **Microsoft Visual Studio Installer Projects** для вашей версии Visual Studio. Установите его через **Extensions → Manage Extensions**, перезапустите Visual Studio и добавьте проект установщика в решение через **Add → Existing Project**.
 
 Полная инструкция по первоначальной настройке и Планировщику заданий: [Docs/Инструкция.pdf](Docs/Инструкция.pdf).
 
