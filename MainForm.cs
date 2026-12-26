@@ -1,0 +1,207 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Diagnostics;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
+using V83;
+
+namespace V8SessionCleaner
+{
+    public partial class MainForm : Form
+    {
+        public MainForm()
+        {
+            InitializeComponent();
+
+            this.txtBoxServerName.Text = ConfigurationManager.AppSettings.Get("Servers");
+            this.labelTotal.Text = labelTotalText;
+            this.labelKilledSessions.Text = labelKilledSessionsText;
+            this.labelKilledSessions.Visible = false;
+
+            listOfServers = new List<string>(this.txtBoxServerName.Text.Split(';'));
+
+            List<string> tmpList = new List<string>();
+            foreach (string s in listOfServers)
+            {
+                string _s = s.Trim();
+                if (_s.Trim() != "" || _s.Trim() != string.Empty)
+                    tmpList.Add(_s);
+
+            }
+            listOfServers.Clear();
+            listOfServers = tmpList;
+
+            appLog = new EventLog();
+            appLog.Source = System.Reflection.Assembly.GetCallingAssembly().GetName().Name;
+        }
+
+        public int KilledSessions = 0;
+        private const string labelTotalText = "Всего сеансов: ";
+        private const string labelKilledSessionsText = "Удалено: ";
+        private const string labelSleepedSessionsText = "Спящих: ";
+
+        private EventLog appLog = null;
+
+        private List<string> listOfServers = null;
+        private List<V8SessionInfo> sList = null;
+
+        public string GetServerNames()
+        {
+            return this.txtBoxServerName.Text;
+        }
+
+        public void GetDeadSessions(string ServerName, bool DelDeadSessions)
+        {
+            COMConnector comConnector = null;
+            IServerAgentConnection agentConnection = null;
+
+            try
+            {
+                if (comConnector == null) comConnector = new COMConnector();
+                try
+                {
+                    if (agentConnection == null) agentConnection = comConnector.ConnectAgent(ServerName);
+                }
+                catch(Exception)
+                {
+                    V8SessionCleanerException newExcp = new V8SessionCleanerException(string.Format("Не удалось подключиться к агенту сервера: {0}", ServerName));
+                    throw newExcp;
+                }
+
+                Array clusters = agentConnection.GetClusters();
+                Array sessions = null;
+
+                foreach (IClusterInfo c in clusters)
+                {
+                    agentConnection.Authenticate(c, "", "");
+
+                    sessions = agentConnection.GetSessions(c);
+                    foreach (ISessionInfo s in sessions)
+                    {
+                        V8SessionInfo v8sf = new V8SessionInfo(ServerName,c, s);
+
+                        if (v8sf.Hibernate && DelDeadSessions)
+                            try {
+                                agentConnection.TerminateSession(c, s);
+                                KilledSessions++;
+                            }
+                            catch (Exception e)
+                            {
+                                appLog.WriteEntry(
+                                    string.Format("Возникла ошибка при удалении сеанса c сообщением: {0} Вложенное сообщение: {1}."
+                                    , e.Message
+                                    , (e.InnerException == null) ? "Пусто" : e.InnerException.Message )
+                                    , EventLogEntryType.Error);
+                            }
+                        else
+                            sList.Add(new V8SessionInfo(ServerName,c, s));
+
+                    }
+                }
+            }
+            finally
+            {
+                if (comConnector!=null)
+                    Marshal.ReleaseComObject(comConnector);
+                if (agentConnection != null)
+                    Marshal.ReleaseComObject(agentConnection);
+
+                comConnector = null;
+                agentConnection = null;
+            }
+
+        }
+
+        public void Do(bool DelDeadSessions)
+        {
+            if (sList == null)
+                sList = new List<V8SessionInfo>();
+
+            sList.Clear();
+            dataGrid.DataSource = null;
+            dataGrid.Refresh();
+            KilledSessions = 0;
+
+            if (listOfServers.Count <= 0) return;
+
+            foreach (string ServerName in listOfServers)
+                GetDeadSessions(ServerName, DelDeadSessions);
+
+            dataGrid.DataSource = sList;
+            dataGrid.Refresh();
+
+            this.labelTotal.Text = labelTotalText + sList.Count().ToString();
+
+            if (KilledSessions != 0)
+            {
+                this.labelKilledSessions.Text = labelKilledSessionsText + KilledSessions.ToString();
+                this.labelKilledSessions.Visible = true;
+            }
+            else
+            {
+                this.labelKilledSessions.Text = labelKilledSessionsText + "0";
+                this.labelKilledSessions.Visible = false;
+            }
+
+            int sleepedCount = 0;
+            foreach (V8SessionInfo si in sList) if (si.Hibernate) sleepedCount++;
+
+            this.labelSleepedSessions.Text = labelSleepedSessionsText + sleepedCount.ToString();
+
+        }
+
+        private void btnPrintSessions_Click(object sender, EventArgs e)
+        {
+            Do(false);
+        }
+
+        private void btnClean_Click(object sender, EventArgs e)
+        {
+            Do(true);
+        }
+
+
+        private void btnAboutBox_Click_1(object sender, EventArgs e)
+        {
+            AboutBox ab = new AboutBox();
+            ab.ShowDialog();
+        }
+    }
+
+    public class V8SessionInfo
+    {
+
+        public V8SessionInfo(string ServerName, IClusterInfo c, ISessionInfo s)
+        {
+            this.Server = ServerName;
+            this.SessionID = s.SessionID;
+            this.UserName = s.userName;
+            this.Hibernate = s.Hibernate;
+            this.infoBase = s.infoBase.Name;
+            this.Cluster = c.ClusterName;
+        }
+
+        public string Server { get; }
+        public int SessionID { get; }
+        public string UserName { get; }
+        public string infoBase { get; }
+        public string Cluster { get; }
+
+        public bool Hibernate { get; set; }
+
+    }
+
+    [Serializable()]
+    public class V8SessionCleanerException : Exception
+    {
+
+        public V8SessionCleanerException(string message)
+            : base(message)
+        {
+        }
+    }
+
+
+}
