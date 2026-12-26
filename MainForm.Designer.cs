@@ -95,15 +95,15 @@
             this.btnDelete.Size = new System.Drawing.Size(117, 22);
             this.btnDelete.Text = "Удалить спящие";
             this.btnDelete.Click += new System.EventHandler(this.btnClean_Click);
-            //
+            // 
             // btnDeleteSelected
-            //
-            this.btnDeleteSelected.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
+            // 
+            this.btnDeleteSelected.Image = global::V8SessionCleaner.Properties.Resources.i_Delete;
             this.btnDeleteSelected.Name = "btnDeleteSelected";
-            this.btnDeleteSelected.Size = new System.Drawing.Size(133, 22);
+            this.btnDeleteSelected.Size = new System.Drawing.Size(143, 22);
             this.btnDeleteSelected.Text = "Удалить выделенные";
             this.btnDeleteSelected.Click += new System.EventHandler(this.btnDeleteSelected_Click);
-            //
+            // 
             // btnAboutBox
             // 
             this.btnAboutBox.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
@@ -168,7 +168,6 @@
             this.dataGrid.Location = new System.Drawing.Point(4, 24);
             this.dataGrid.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.dataGrid.Name = "dataGrid";
-            this.dataGrid.MultiSelect = true;
             this.dataGrid.ReadOnly = true;
             this.dataGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dataGrid.Size = new System.Drawing.Size(992, 514);
