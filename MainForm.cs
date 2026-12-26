@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Configuration;
 using System.Diagnostics;
 using System.Linq;
@@ -14,6 +15,7 @@ namespace V8SessionCleaner
         public MainForm()
         {
             InitializeComponent();
+            dataGrid.ColumnHeaderMouseClick += dataGrid_ColumnHeaderMouseClick;
 
             this.txtBoxServerName.Text = ConfigurationManager.AppSettings.Get("Servers");
             this.labelTotal.Text = labelTotalText;
@@ -46,6 +48,8 @@ namespace V8SessionCleaner
 
         private List<string> listOfServers = null;
         private List<V8SessionInfo> sList = null;
+        private PropertyDescriptor sortProperty;
+        private ListSortDirection sortDirection = ListSortDirection.Ascending;
 
         public string GetServerNames()
         {
@@ -129,8 +133,7 @@ namespace V8SessionCleaner
             foreach (string ServerName in listOfServers)
                 GetDeadSessions(ServerName, DelDeadSessions);
 
-            dataGrid.DataSource = sList;
-            dataGrid.Refresh();
+            UpdateGrid();
 
             this.labelTotal.Text = labelTotalText + sList.Count().ToString();
 
@@ -150,6 +153,42 @@ namespace V8SessionCleaner
 
             this.labelSleepedSessions.Text = labelSleepedSessionsText + sleepedCount.ToString();
 
+        }
+
+        private void UpdateGrid()
+        {
+            if (sortProperty == null)
+                dataGrid.DataSource = sList;
+            else if (sortDirection == ListSortDirection.Ascending)
+                dataGrid.DataSource = sList.OrderBy(session => sortProperty.GetValue(session)).ToList();
+            else
+                dataGrid.DataSource = sList.OrderByDescending(session => sortProperty.GetValue(session)).ToList();
+
+            foreach (DataGridViewColumn column in dataGrid.Columns)
+            {
+                column.SortMode = DataGridViewColumnSortMode.Programmatic;
+                column.HeaderCell.SortGlyphDirection =
+                    sortProperty != null && column.DataPropertyName == sortProperty.Name
+                        ? (sortDirection == ListSortDirection.Ascending ? SortOrder.Ascending : SortOrder.Descending)
+                        : SortOrder.None;
+            }
+
+            dataGrid.Refresh();
+        }
+
+        private void dataGrid_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            DataGridViewColumn column = dataGrid.Columns[e.ColumnIndex];
+            PropertyDescriptor property = TypeDescriptor.GetProperties(typeof(V8SessionInfo))[column.DataPropertyName];
+            if (property == null)
+                return;
+
+            sortDirection = sortProperty != null && sortProperty.Name == property.Name &&
+                sortDirection == ListSortDirection.Ascending
+                    ? ListSortDirection.Descending
+                    : ListSortDirection.Ascending;
+            sortProperty = property;
+            UpdateGrid();
         }
 
         private void btnPrintSessions_Click(object sender, EventArgs e)
