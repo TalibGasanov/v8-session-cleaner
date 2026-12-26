@@ -34,13 +34,13 @@
             this.txtBoxServerName = new System.Windows.Forms.ToolStripTextBox();
             this.btnRefresh = new System.Windows.Forms.ToolStripButton();
             this.btnDelete = new System.Windows.Forms.ToolStripButton();
+            this.btnAboutBox = new System.Windows.Forms.ToolStripButton();
             this.groupBox = new System.Windows.Forms.GroupBox();
             this.statusStripMain = new System.Windows.Forms.StatusStrip();
             this.labelTotal = new System.Windows.Forms.ToolStripStatusLabel();
             this.labelSleepedSessions = new System.Windows.Forms.ToolStripStatusLabel();
             this.labelKilledSessions = new System.Windows.Forms.ToolStripStatusLabel();
             this.dataGrid = new System.Windows.Forms.DataGridView();
-            this.btnAboutBox = new System.Windows.Forms.ToolStripButton();
             this.toolStripMain.SuspendLayout();
             this.groupBox.SuspendLayout();
             this.statusStripMain.SuspendLayout();
@@ -57,7 +57,8 @@
             this.btnAboutBox});
             this.toolStripMain.Location = new System.Drawing.Point(0, 0);
             this.toolStripMain.Name = "toolStripMain";
-            this.toolStripMain.Size = new System.Drawing.Size(667, 25);
+            this.toolStripMain.Padding = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.toolStripMain.Size = new System.Drawing.Size(1000, 25);
             this.toolStripMain.TabIndex = 0;
             this.toolStripMain.Text = "toolStrip1";
             // 
@@ -69,9 +70,10 @@
             // 
             // txtBoxServerName
             // 
+            this.txtBoxServerName.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtBoxServerName.Name = "txtBoxServerName";
             this.txtBoxServerName.ReadOnly = true;
-            this.txtBoxServerName.Size = new System.Drawing.Size(150, 25);
+            this.txtBoxServerName.Size = new System.Drawing.Size(223, 25);
             // 
             // btnRefresh
             // 
@@ -92,14 +94,26 @@
             this.btnDelete.Text = "Удалить спящие";
             this.btnDelete.Click += new System.EventHandler(this.btnClean_Click);
             // 
+            // btnAboutBox
+            // 
+            this.btnAboutBox.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
+            this.btnAboutBox.Image = ((System.Drawing.Image)(resources.GetObject("btnAboutBox.Image")));
+            this.btnAboutBox.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.btnAboutBox.Name = "btnAboutBox";
+            this.btnAboutBox.Size = new System.Drawing.Size(86, 22);
+            this.btnAboutBox.Text = "О программе";
+            this.btnAboutBox.Click += new System.EventHandler(this.btnAboutBox_Click_1);
+            // 
             // groupBox
             // 
             this.groupBox.Controls.Add(this.statusStripMain);
             this.groupBox.Controls.Add(this.dataGrid);
             this.groupBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.groupBox.Location = new System.Drawing.Point(0, 25);
+            this.groupBox.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.groupBox.Name = "groupBox";
-            this.groupBox.Size = new System.Drawing.Size(667, 344);
+            this.groupBox.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.groupBox.Size = new System.Drawing.Size(1000, 543);
             this.groupBox.TabIndex = 2;
             this.groupBox.TabStop = false;
             this.groupBox.Text = "Список сеансов";
@@ -110,9 +124,10 @@
             this.labelTotal,
             this.labelSleepedSessions,
             this.labelKilledSessions});
-            this.statusStripMain.Location = new System.Drawing.Point(3, 319);
+            this.statusStripMain.Location = new System.Drawing.Point(4, 516);
             this.statusStripMain.Name = "statusStripMain";
-            this.statusStripMain.Size = new System.Drawing.Size(661, 22);
+            this.statusStripMain.Padding = new System.Windows.Forms.Padding(2, 0, 21, 0);
+            this.statusStripMain.Size = new System.Drawing.Size(992, 22);
             this.statusStripMain.TabIndex = 1;
             this.statusStripMain.Text = "statusStripMain";
             // 
@@ -140,30 +155,23 @@
             this.dataGrid.AllowUserToDeleteRows = false;
             this.dataGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGrid.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dataGrid.Location = new System.Drawing.Point(3, 16);
+            this.dataGrid.Location = new System.Drawing.Point(4, 24);
+            this.dataGrid.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.dataGrid.Name = "dataGrid";
             this.dataGrid.ReadOnly = true;
-            this.dataGrid.Size = new System.Drawing.Size(661, 325);
+            this.dataGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dataGrid.Size = new System.Drawing.Size(992, 514);
             this.dataGrid.TabIndex = 0;
-            // 
-            // btnAboutBox
-            // 
-            this.btnAboutBox.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
-            this.btnAboutBox.Image = ((System.Drawing.Image)(resources.GetObject("btnAboutBox.Image")));
-            this.btnAboutBox.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.btnAboutBox.Name = "btnAboutBox";
-            this.btnAboutBox.Size = new System.Drawing.Size(86, 22);
-            this.btnAboutBox.Text = "О программе";
-            this.btnAboutBox.Click += new System.EventHandler(this.btnAboutBox_Click_1);
             // 
             // MainForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(667, 369);
+            this.ClientSize = new System.Drawing.Size(1000, 568);
             this.Controls.Add(this.groupBox);
             this.Controls.Add(this.toolStripMain);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Удаление зависших сеансов 1С";
