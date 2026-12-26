@@ -131,12 +131,12 @@ namespace V8SessionCleaner
 
         }
 
-        public void Do(bool DelDeadSessions)
+        public void Kill(bool DelDeadSessions)
         {
-            Do(DelDeadSessions, null);
+            Kill(DelDeadSessions, null);
         }
 
-        private void Do(bool DelDeadSessions, IList<V8SessionInfo> sessionsToDelete)
+        private void Kill(bool DelDeadSessions, IList<V8SessionInfo> sessionsToDelete)
         {
             if (sList == null)
                 sList = new List<V8SessionInfo>();
@@ -211,12 +211,12 @@ namespace V8SessionCleaner
 
         private void btnPrintSessions_Click(object sender, EventArgs e)
         {
-            Do(false);
+            Kill(false);
         }
 
         private void btnClean_Click(object sender, EventArgs e)
         {
-            Do(true);
+            Kill(true);
         }
 
         private void btnDeleteSelected_Click(object sender, EventArgs e)
@@ -244,7 +244,7 @@ namespace V8SessionCleaner
             if (confirmation != DialogResult.Yes)
                 return;
 
-            Do(false, selectedSessions);
+            Kill(false, selectedSessions);
         }
 
 

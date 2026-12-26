@@ -38,7 +38,7 @@ namespace V8SessionCleaner
                 try
                 {
                     f = new MainForm();
-                    f.Do(true);
+                    f.Kill(true);
                     Error = false;
                 }
                 catch (Exception e)
