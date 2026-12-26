@@ -58,6 +58,11 @@ namespace V8SessionCleaner
 
         public void GetDeadSessions(string ServerName, bool DelDeadSessions)
         {
+            GetDeadSessions(ServerName, DelDeadSessions, null);
+        }
+
+        private void GetDeadSessions(string ServerName, bool DelDeadSessions, IList<V8SessionInfo> sessionsToDelete)
+        {
             COMConnector comConnector = null;
             IServerAgentConnection agentConnection = null;
 
@@ -86,7 +91,14 @@ namespace V8SessionCleaner
                     {
                         V8SessionInfo v8sf = new V8SessionInfo(ServerName,c, s);
 
-                        if (v8sf.Hibernate && DelDeadSessions)
+                        bool shouldDelete = sessionsToDelete == null
+                            ? v8sf.Hibernate && DelDeadSessions
+                            : sessionsToDelete.Any(selected =>
+                                selected.Server.Equals(v8sf.Server, StringComparison.OrdinalIgnoreCase) &&
+                                selected.Cluster.Equals(v8sf.Cluster, StringComparison.OrdinalIgnoreCase) &&
+                                selected.SessionID == v8sf.SessionID);
+
+                        if (shouldDelete)
                             try {
                                 agentConnection.TerminateSession(c, s);
                                 KilledSessions++;
@@ -98,9 +110,10 @@ namespace V8SessionCleaner
                                     , e.Message
                                     , (e.InnerException == null) ? "Пусто" : e.InnerException.Message )
                                     , EventLogEntryType.Error);
+                                sList.Add(v8sf);
                             }
                         else
-                            sList.Add(new V8SessionInfo(ServerName,c, s));
+                            sList.Add(v8sf);
 
                     }
                 }
@@ -120,6 +133,11 @@ namespace V8SessionCleaner
 
         public void Do(bool DelDeadSessions)
         {
+            Do(DelDeadSessions, null);
+        }
+
+        private void Do(bool DelDeadSessions, IList<V8SessionInfo> sessionsToDelete)
+        {
             if (sList == null)
                 sList = new List<V8SessionInfo>();
 
@@ -131,7 +149,7 @@ namespace V8SessionCleaner
             if (listOfServers.Count <= 0) return;
 
             foreach (string ServerName in listOfServers)
-                GetDeadSessions(ServerName, DelDeadSessions);
+                GetDeadSessions(ServerName, DelDeadSessions, sessionsToDelete);
 
             UpdateGrid();
 
@@ -199,6 +217,34 @@ namespace V8SessionCleaner
         private void btnClean_Click(object sender, EventArgs e)
         {
             Do(true);
+        }
+
+        private void btnDeleteSelected_Click(object sender, EventArgs e)
+        {
+            List<V8SessionInfo> selectedSessions = new List<V8SessionInfo>();
+            foreach (DataGridViewRow row in dataGrid.SelectedRows)
+            {
+                V8SessionInfo session = row.DataBoundItem as V8SessionInfo;
+                if (session != null)
+                    selectedSessions.Add(session);
+            }
+
+            if (selectedSessions.Count == 0)
+            {
+                MessageBox.Show("Выделите сеансы для удаления.", "Удалить выделенные",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            DialogResult confirmation = MessageBox.Show(
+                string.Format("Завершить выбранные сеансы ({0})? Активные сеансы также будут завершены.", selectedSessions.Count),
+                "Удалить выделенные",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+            if (confirmation != DialogResult.Yes)
+                return;
+
+            Do(false, selectedSessions);
         }
 
 
