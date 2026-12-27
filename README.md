@@ -23,6 +23,17 @@ V8SessionCleaner — утилита для просмотра и заверше�
 
 Для сборки проекта также нужны Visual Studio с поддержкой .NET Framework 4.8 и установленная COM-библиотека 1С, на которую ссылается проект.
 
+## Установка программы
+
+1. Скачайте установщик со страницы [Releases](https://github.com/TalibGasanov/v8-session-cleaner/releases), если он опубликован, или соберите его в Visual Studio.
+2. Если установщик поставляется в архиве, распакуйте все файлы. Запустите `setup.exe` от имени администратора и следуйте инструкциям. Если доступен только файл MSI, запустите командную строку от имени администратора и выполните:
+
+   ```cmd
+   msiexec /i "C:\путь\к\V8SessionCleanerSetup.msi"
+   ```
+
+3. Установите и зарегистрируйте COM Connector, как описано ниже. Настройка серверов и запуск программы описаны в [инструкции](Docs/Инструкция.pdf).
+
 ## Установка COM Connector
 
 На компьютере должен быть установлен COM Connector из совместимой установки платформы 1С и зарегистрирован для той же разрядности, что и приложение (x64). В репозитории есть пример команды в `Bat/RegisterV8ComConnector.bat`; перед запуском проверьте и при необходимости измените путь к `comcntr.dll` на путь к своей версии платформы. `RegisterV8ComConnector.bat` необходимо запустить от имени администратора.
@@ -35,7 +46,7 @@ V8SessionCleaner — утилита для просмотра и заверше�
 
 Проверки журналирования можно собрать командой `msbuild Tests\LoggingTests.csproj` и запустить через `Tests\bin\Debug\LoggingTests.exe`.
 
-Для открытия и сборки проекта установщика `V8SessionCleanerSetup/V8SessionCleanerSetup.vdproj` требуется расширение **Microsoft Visual Studio Installer Projects** для вашей версии Visual Studio. Установите его через **Extensions → Manage Extensions**, перезапустите Visual Studio и добавьте проект установщика в решение через **Add → Existing Project**.
+Для открытия и сборки проекта установщика `V8SessionCleanerSetup/V8SessionCleanerSetup.vdproj` требуется расширение **Microsoft Visual Studio Installer Projects** для вашей версии Visual Studio. Установите его через **Extensions → Manage Extensions** и перезапустите Visual Studio.
 
 Полная инструкция по первоначальной настройке и Планировщику заданий: [Docs/Инструкция.pdf](Docs/Инструкция.pdf).
 
