@@ -15,6 +15,12 @@
     {
         "Entry"
         {
+        "MsmKey" = "8:_C46A955815BC4CCFA4D027E4FCB3DB99"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_2F61429DECC04C78B29F6F3C4F122147"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -115,9 +121,9 @@
         {
             "{4AA51A2D-7D85-4A59-BA75-B0809FC8B380}:_A2DC6D610A544A3286627C3A8E65EEC6"
             {
-            "Name" = "8:Primary output from V8SessionCleaner (Active)"
+            "Name" = "8:Primary output from InstallerActions (Active)"
             "Condition" = "8:"
-            "Object" = "8:_7D7C79914EB14201948FF8888470188A"
+            "Object" = "8:_C46A955815BC4CCFA4D027E4FCB3DB99"
             "FileType" = "3:2"
             "InstallAction" = "3:1"
             "Arguments" = "8:"
@@ -129,9 +135,9 @@
             }
             "{4AA51A2D-7D85-4A59-BA75-B0809FC8B380}:_D39B4D39EA5A46F4BA315C9AE86E3CB7"
             {
-            "Name" = "8:Primary output from V8SessionCleaner (Active)"
+            "Name" = "8:Primary output from InstallerActions (Active)"
             "Condition" = "8:"
-            "Object" = "8:_7D7C79914EB14201948FF8888470188A"
+            "Object" = "8:_C46A955815BC4CCFA4D027E4FCB3DB99"
             "FileType" = "3:2"
             "InstallAction" = "3:3"
             "Arguments" = "8:"
@@ -620,6 +626,34 @@
         }
         "ProjectOutput"
         {
+            "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_C46A955815BC4CCFA4D027E4FCB3DB99"
+            {
+            "SourcePath" = "8:..\\InstallerActions\\obj\\Debug\\V8SessionCleaner.InstallerActions.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_C00A207F1628419F8A6F32FBDAC5E64E"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            "ProjectOutputGroupRegister" = "3:1"
+            "OutputConfiguration" = "8:"
+            "OutputGroupCanonicalName" = "8:Built"
+            "OutputProjectGuid" = "8:{B89FB0A7-7571-40C2-A0DB-D35F109E53AF}"
+            "ShowKeyOutput" = "11:TRUE"
+                "ExcludeFilters"
+                {
+                }
+            }
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_7D7C79914EB14201948FF8888470188A"
             {
             "SourcePath" = "8:..\\obj\\Debug\\V8SessionCleaner.exe"
