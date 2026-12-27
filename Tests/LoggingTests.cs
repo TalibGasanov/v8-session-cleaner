@@ -13,6 +13,7 @@ internal static class LoggingTests
 
     private static void Main()
     {
+        EventSourceInstallerTests.Run();
         bool fallbackCalled = false;
         var goodEvent = new AppLog((message, type) => { }, message => fallbackCalled = true, null);
         goodEvent.WriteEntry("ok", EventLogEntryType.Information);

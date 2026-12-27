@@ -113,6 +113,34 @@
     {
         "CustomAction"
         {
+            "{4AA51A2D-7D85-4A59-BA75-B0809FC8B380}:_A2DC6D610A544A3286627C3A8E65EEC6"
+            {
+            "Name" = "8:Primary output from V8SessionCleaner (Active)"
+            "Condition" = "8:"
+            "Object" = "8:_7D7C79914EB14201948FF8888470188A"
+            "FileType" = "3:2"
+            "InstallAction" = "3:1"
+            "Arguments" = "8:"
+            "EntryPoint" = "8:"
+            "Sequence" = "3:1"
+            "Identifier" = "8:_A2DC6D61_0A54_4A32_8662_7C3A8E65EEC6"
+            "InstallerClass" = "11:TRUE"
+            "CustomActionData" = "8:"
+            }
+            "{4AA51A2D-7D85-4A59-BA75-B0809FC8B380}:_D39B4D39EA5A46F4BA315C9AE86E3CB7"
+            {
+            "Name" = "8:Primary output from V8SessionCleaner (Active)"
+            "Condition" = "8:"
+            "Object" = "8:_7D7C79914EB14201948FF8888470188A"
+            "FileType" = "3:2"
+            "InstallAction" = "3:3"
+            "Arguments" = "8:"
+            "EntryPoint" = "8:"
+            "Sequence" = "3:1"
+            "Identifier" = "8:_D39B4D39_EA5A_46F4_BA31_5C9AE86E3CB7"
+            "InstallerClass" = "11:TRUE"
+            "CustomActionData" = "8:"
+            }
         }
         "DefaultFeature"
         {
@@ -257,7 +285,7 @@
         "MsiBootstrapper"
         {
         "LangId" = "3:1049"
-        "RequiresElevation" = "11:FALSE"
+        "RequiresElevation" = "11:TRUE"
         }
         "Product"
         {
