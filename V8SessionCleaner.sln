@@ -5,7 +5,12 @@ VisualStudioVersion = 17.12.35527.113 d17.12
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "V8SessionCleaner", "V8SessionCleaner.csproj", "{7279A279-3AB6-45C3-AC9A-30A4710C9433}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InstallerActions", "InstallerActions\InstallerActions.csproj", "{B89FB0A7-7571-40C2-A0DB-D35F109E53AF}"
+EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "V8SessionCleanerSetup", "V8SessionCleanerSetup\V8SessionCleanerSetup.vdproj", "{0602ECE9-BEA6-42DE-A782-C04F8F00010E}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B89FB0A7-7571-40C2-A0DB-D35F109E53AF} = {B89FB0A7-7571-40C2-A0DB-D35F109E53AF}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -17,6 +22,10 @@ Global
 		{7279A279-3AB6-45C3-AC9A-30A4710C9433}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7279A279-3AB6-45C3-AC9A-30A4710C9433}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7279A279-3AB6-45C3-AC9A-30A4710C9433}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B89FB0A7-7571-40C2-A0DB-D35F109E53AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B89FB0A7-7571-40C2-A0DB-D35F109E53AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B89FB0A7-7571-40C2-A0DB-D35F109E53AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B89FB0A7-7571-40C2-A0DB-D35F109E53AF}.Release|Any CPU.Build.0 = Release|Any CPU
 		{0602ECE9-BEA6-42DE-A782-C04F8F00010E}.Debug|Any CPU.ActiveCfg = Debug
 		{0602ECE9-BEA6-42DE-A782-C04F8F00010E}.Debug|Any CPU.Build.0 = Debug
 		{0602ECE9-BEA6-42DE-A782-C04F8F00010E}.Release|Any CPU.ActiveCfg = Release

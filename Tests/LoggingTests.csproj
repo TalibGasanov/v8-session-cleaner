@@ -13,7 +13,7 @@
     <Reference Include="System.Core" />
     <Compile Include="LoggingTests.cs" />
     <Compile Include="EventSourceInstallerTests.cs" />
-    <Compile Include="..\EventSourceInstaller.cs">
+    <Compile Include="..\InstallerActions\EventSourceInstaller.cs">
       <Link>EventSourceInstaller.cs</Link>
     </Compile>
     <Compile Include="..\AppLog.cs">

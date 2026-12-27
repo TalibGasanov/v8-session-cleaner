@@ -46,10 +46,7 @@ namespace V8SessionCleaner
             }
         }
 
-        private static string SourceName
-        {
-            get { return typeof(EventSourceInstaller).Assembly.GetName().Name; }
-        }
+        private const string SourceName = "V8SessionCleaner";
 
         internal static void EnsureSource(IDictionary state, Func<bool> exists, Func<string> getLogName, Action create)
         {
