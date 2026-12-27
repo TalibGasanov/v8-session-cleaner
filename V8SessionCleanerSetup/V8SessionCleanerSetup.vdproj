@@ -90,6 +90,30 @@
                 }
             }
         }
+        "Release-85"
+        {
+        "DisplayName" = "8:Release-85"
+        "IsDebugOnly" = "11:FALSE"
+        "IsReleaseOnly" = "11:TRUE"
+        "OutputFilename" = "8:Release-85\\V8SessionCleanerSetup_85.msi"
+        "PackageFilesAs" = "3:2"
+        "PackageFileSize" = "3:-2147483648"
+        "CabType" = "3:1"
+        "Compression" = "3:2"
+        "SignOutput" = "11:FALSE"
+        "CertificateFile" = "8:"
+        "PrivateKeyFile" = "8:"
+        "TimeStampServer" = "8:"
+        "InstallerBootstrapper" = "3:2"
+            "BootstrapperCfg:{63ACBE69-63AA-4F98-B2B6-99F9E24495F2}"
+            {
+            "Enabled" = "11:TRUE"
+            "PromptEnabled" = "11:TRUE"
+            "PrerequisitesLocation" = "2:1"
+            "Url" = "8:"
+            "ComponentsUrl" = "8:"
+            }
+        }
         "Release"
         {
         "DisplayName" = "8:Release"
@@ -298,7 +322,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:V8SessionCleaner"
         "ProductCode" = "8:{9A56BC3C-31F9-4C4D-BCD7-884453A726BE}"
-        "PackageCode" = "8:{CA8BB25D-BA22-4FE9-8E11-4FF0EDCD15E6}"
+        "PackageCode" = "8:{42AA38C9-FF4A-4616-AB71-BC90C73E4D24}"
         "UpgradeCode" = "8:{1C9B0FCA-377E-4033-8978-D4E464A82890}"
         "AspNetVersion" = "8:4.0.30319.0"
         "RestartWWWService" = "11:FALSE"

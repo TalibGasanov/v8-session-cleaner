@@ -6,7 +6,11 @@ using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
+#if V83
+using V83;
+#else
 using V85;
+#endif
 
 namespace V8SessionCleaner
 {
