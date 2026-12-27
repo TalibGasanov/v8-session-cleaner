@@ -12,8 +12,14 @@ namespace V8SessionCleaner
 {
     public partial class MainForm : Form
     {
-        public MainForm()
+        public MainForm() : this(new AppLog(), false)
         {
+        }
+
+        internal MainForm(AppLog appLog, bool autoMode)
+        {
+            this.appLog = appLog;
+            this.autoMode = autoMode;
             InitializeComponent();
             dataGrid.ColumnHeaderMouseClick += dataGrid_ColumnHeaderMouseClick;
 
@@ -35,16 +41,16 @@ namespace V8SessionCleaner
             listOfServers.Clear();
             listOfServers = tmpList;
 
-            appLog = new EventLog();
-            appLog.Source = System.Reflection.Assembly.GetCallingAssembly().GetName().Name;
         }
 
         public int KilledSessions = 0;
+        internal int FailedSessions { get; private set; }
         private const string labelTotalText = "Всего сеансов: ";
         private const string labelKilledSessionsText = "Удалено: ";
         private const string labelSleepedSessionsText = "Спящих: ";
 
-        private EventLog appLog = null;
+        private readonly AppLog appLog;
+        private readonly bool autoMode;
 
         private List<string> listOfServers = null;
         private List<V8SessionInfo> sList = null;
@@ -105,10 +111,10 @@ namespace V8SessionCleaner
                             }
                             catch (Exception e)
                             {
+                                FailedSessions++;
                                 appLog.WriteEntry(
-                                    string.Format("Возникла ошибка при удалении сеанса c сообщением: {0} Вложенное сообщение: {1}."
-                                    , e.Message
-                                    , (e.InnerException == null) ? "Пусто" : e.InnerException.Message )
+                                    string.Format("Ошибка при удалении сеанса. Сервер: {0}; кластер: {1}; ID сеанса: {2}.{3}{4}",
+                                        ServerName, v8sf.Cluster, v8sf.SessionID, Environment.NewLine, e)
                                     , EventLogEntryType.Error);
                                 sList.Add(v8sf);
                             }
@@ -138,6 +144,21 @@ namespace V8SessionCleaner
 
         private void Kill(bool DelDeadSessions, IList<V8SessionInfo> sessionsToDelete)
         {
+            int failedWritesBefore = appLog.FailedWrites;
+            try
+            {
+                KillCore(DelDeadSessions, sessionsToDelete);
+            }
+            finally
+            {
+                for (int i = failedWritesBefore; !autoMode && i < appLog.FailedWrites; i++)
+                    MessageBox.Show(appLog.Failures[i], "Ошибка записи журнала",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void KillCore(bool DelDeadSessions, IList<V8SessionInfo> sessionsToDelete)
+        {
             if (sList == null)
                 sList = new List<V8SessionInfo>();
 
@@ -145,6 +166,7 @@ namespace V8SessionCleaner
             dataGrid.DataSource = null;
             dataGrid.Refresh();
             KilledSessions = 0;
+            FailedSessions = 0;
 
             if (listOfServers.Count <= 0) return;
 
