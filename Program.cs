@@ -13,12 +13,8 @@ namespace V8SessionCleaner
         /// The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main()
+        static int Main()
         {
-
-            EventLog appLog = new EventLog();
-            appLog.Source = System.Reflection.Assembly.GetCallingAssembly().GetName().Name;
-
             string[] args = Environment.GetCommandLineArgs();
 
             if (args.Count() > 2) throw new Exception("Не допустимое количество параметров командной строки");
@@ -30,34 +26,37 @@ namespace V8SessionCleaner
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
                 Application.Run(new MainForm());
+                return 0;
             }
             else
             {
+                AppLog appLog = new AppLog(message => Console.Error.WriteLine(message));
                 MainForm f = null;
-                bool Error = false;
+                bool error = false;
                 try
                 {
-                    f = new MainForm();
+                    f = new MainForm(appLog, true);
                     f.Kill(true);
-                    Error = false;
+                    error = f.FailedSessions != 0;
+                    appLog.WriteEntry(
+                        string.Format("Обработка сеансов на серверах {0} выполнена. Удалено сеансов: {1}. Ошибок удаления: {2}.",
+                            f.GetServerNames(), f.KilledSessions, f.FailedSessions),
+                        error ? EventLogEntryType.Error : EventLogEntryType.Information);
                 }
                 catch (Exception e)
                 {
                     appLog.WriteEntry(
-                        string.Format("Возникла ошибка при удалении сеансов c сообщением: {0} Вложенное сообщение: {1}. Список серверов для обработки: {2}"
-                        , e.Message
-                        , (e.InnerException == null) ? "Пусто" : e.InnerException.Message,
-                        f.GetServerNames())
-                        ,EventLogEntryType.Error);
-                    Error = true;
+                        string.Format("Возникла ошибка при обработке сеансов. Список серверов: {0}{1}{2}",
+                            f == null ? "недоступен" : f.GetServerNames(), Environment.NewLine, e),
+                        EventLogEntryType.Error);
+                    error = true;
                 }
-                if (!Error)
-                    appLog.WriteEntry(
-                        string.Format("Обработка сеансов на серверах {0} выполнена. Удалено сеансов {1}", f.GetServerNames(), 
-                                    f.KilledSessions)
-                        , EventLogEntryType.Information);
-
-                Environment.Exit(0);
+                finally
+                {
+                    if (f != null)
+                        f.Dispose();
+                }
+                return error || appLog.FailedWrites != 0 ? 1 : 0;
             }
 
         }
