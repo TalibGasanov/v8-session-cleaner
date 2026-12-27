@@ -9,8 +9,13 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.Configuration.Install" />
     <Reference Include="System.Core" />
     <Compile Include="LoggingTests.cs" />
+    <Compile Include="EventSourceInstallerTests.cs" />
+    <Compile Include="..\EventSourceInstaller.cs">
+      <Link>EventSourceInstaller.cs</Link>
+    </Compile>
     <Compile Include="..\AppLog.cs">
       <Link>AppLog.cs</Link>
     </Compile>
