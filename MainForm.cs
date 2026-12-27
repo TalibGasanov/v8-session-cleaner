@@ -86,7 +86,7 @@ namespace V8SessionCleaner
                 catch(Exception e)
                 {
                     throw new V8SessionCleanerException(
-                        string.Format("Не удалось подключиться к агенту сервера: {0}.{1}{2}", ServerName, Environment.NewLine, e.Message),
+                        string.Format("Не удалось подключиться к агенту сервера: {0}", ServerName),
                         e);
                 }
 
@@ -315,7 +315,7 @@ namespace V8SessionCleaner
         }
 
         public V8SessionCleanerException(string message, Exception innerException)
-            : base(message, innerException)
+            : base(innerException == null ? message : message + Environment.NewLine + innerException.Message, innerException)
         {
         }
     }
