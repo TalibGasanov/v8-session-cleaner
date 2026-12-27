@@ -83,10 +83,11 @@ namespace V8SessionCleaner
                 {
                     if (agentConnection == null) agentConnection = comConnector.ConnectAgent(ServerName);
                 }
-                catch(Exception)
+                catch(Exception e)
                 {
-                    V8SessionCleanerException newExcp = new V8SessionCleanerException(string.Format("Не удалось подключиться к агенту сервера: {0}", ServerName));
-                    throw newExcp;
+                    throw new V8SessionCleanerException(
+                        string.Format("Не удалось подключиться к агенту сервера: {0}.{1}{2}", ServerName, Environment.NewLine, e.Message),
+                        e);
                 }
 
                 Array clusters = agentConnection.GetClusters();
@@ -310,6 +311,11 @@ namespace V8SessionCleaner
 
         public V8SessionCleanerException(string message)
             : base(message)
+        {
+        }
+
+        public V8SessionCleanerException(string message, Exception innerException)
+            : base(message, innerException)
         {
         }
     }
