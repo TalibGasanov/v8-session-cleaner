@@ -42,8 +42,6 @@ V8SessionCleaner — утилита для просмотра и заверше�
 
 Если вы используете платформу 1С 8.3, замените ссылку на COM-библиотеку `V85` на соответствующую библиотеку 1С 8.3 и измените `using V85;` на `using V83;` в `MainForm.cs`.
 
-Проверки журналирования можно собрать командой `msbuild Tests\LoggingTests.csproj` и запустить через `Tests\bin\Debug\LoggingTests.exe`.
-
 Для открытия и сборки проекта установщика `V8SessionCleanerSetup/V8SessionCleanerSetup.vdproj` требуется расширение **Microsoft Visual Studio Installer Projects** для вашей версии Visual Studio. Установите его через **Extensions → Manage Extensions** и перезапустите Visual Studio.
 
 Полная инструкция по первоначальной настройке и Планировщику заданий: [Docs/Инструкция.pdf](Docs/Инструкция.pdf).
